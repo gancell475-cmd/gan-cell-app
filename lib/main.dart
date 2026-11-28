@@ -366,20 +366,45 @@ class _HomePageState extends State<HomePage> {
         ),
         const SizedBox(height: 15),
         Row(children: [
-          Row(children: [
-  Expanded(child: balanceCard('Saldo Cash', cash, Icons.account_balance_wallet)),
-  Expanded(child: balanceCard('Saldo Deposit', deposit, Icons.phone_android)),
+  Expanded(
+    child: balanceCard(
+      'Saldo Cash',
+      cash,
+      Icons.account_balance_wallet,
+    ),
+  ),
+  Expanded(
+    child: balanceCard(
+      'Saldo Deposit',
+      deposit,
+      Icons.phone_android,
+    ),
+  ),
 ]),
-        Row(children: [
-          Row(children: [
-  Expanded(child: balanceCard('Total Keuntungan', profit, Icons.trending_up)),
-  Expanded(child: balanceCard(
-    'Utang Pelanggan',
-    debts.fold<double>(0, (s, e) => s + (e['amount'] as num).toDouble()),
-    Icons.receipt_long,
-  )),
+
+const SizedBox(height: 12),
+
+Row(children: [
+  Expanded(
+    child: balanceCard(
+      'Total Keuntungan',
+      profit,
+      Icons.trending_up,
+    ),
+  ),
+  Expanded(
+    child: balanceCard(
+      'Utang Pelanggan',
+      debts.fold<double>(
+        0,
+        (s, e) => s + (e['amount'] as num).toDouble(),
+      ),
+      Icons.receipt_long,
+    ),
+  ),
 ]),
-        const SizedBox(height: 12),
+
+const SizedBox(height: 12),
         const Text('Menu Cepat', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
         Row(children: [
