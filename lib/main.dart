@@ -323,30 +323,28 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget balanceCard(String title, double value, IconData icon) {
-    return Expanded(
-      child: Card(
-        color: Colors.white,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: const Color(0xFF087A45)),
-              const SizedBox(height: 10),
-              Text(title, style: const TextStyle(color: Colors.black54)),
-              const SizedBox(height: 5),
-              FittedBox(
-                child: Text(
-                  rupiah(value),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
-                ),
-              ),
-            ],
+  return Card(
+    color: Colors.white,
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: const Color(0xFF087A45)),
+          const SizedBox(height: 10),
+          Text(title, style: const TextStyle(color: Colors.black54)),
+          const SizedBox(height: 5),
+          FittedBox(
+            child: Text(
+              rupiah(value),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+            ),
           ),
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget dashboard() {
     return ListView(
@@ -368,13 +366,19 @@ class _HomePageState extends State<HomePage> {
         ),
         const SizedBox(height: 15),
         Row(children: [
-          balanceCard('Saldo Cash', cash, Icons.account_balance_wallet),
-          balanceCard('Saldo Deposit', deposit, Icons.phone_android),
-        ]),
+          Row(children: [
+  Expanded(child: balanceCard('Saldo Cash', cash, Icons.account_balance_wallet)),
+  Expanded(child: balanceCard('Saldo Deposit', deposit, Icons.phone_android)),
+]),
         Row(children: [
-          balanceCard('Total Keuntungan', profit, Icons.trending_up),
-          balanceCard('Utang Pelanggan', debts.fold<double>(0, (s, e) => s + (e['amount'] as num).toDouble()), Icons.receipt_long),
-        ]),
+          Row(children: [
+  Expanded(child: balanceCard('Total Keuntungan', profit, Icons.trending_up)),
+  Expanded(child: balanceCard(
+    'Utang Pelanggan',
+    debts.fold<double>(0, (s, e) => s + (e['amount'] as num).toDouble()),
+    Icons.receipt_long,
+  )),
+]),
         const SizedBox(height: 12),
         const Text('Menu Cepat', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 10),
